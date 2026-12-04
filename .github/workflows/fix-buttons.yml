@@ -1,0 +1,40 @@
+name: Замена кнопок Написать на Госуслуги
+
+on:
+  workflow_dispatch: # Позволяет запускать робота вручную
+
+jobs:
+  update-html:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Заменить ссылки в HTML
+        run: |
+          python - <<EOF
+          import re
+          with open('content/index.html', 'r', encoding='utf-8') as f:
+              html = f.read()
+
+          # Ищем кнопки с текстом "Написать" и ссылкой mailto:
+          pattern = r'<a([^>]+)href="mailto:[^"]+"([^>]*)>Написать</a>'
+          replacement = r'<a\1href="https://pos.gosuslugi.ru" target="_blank" rel="noopener"\2>Написать</a>'
+          
+          new_html = re.sub(pattern, replacement, html)
+
+          with open('content/index.html', 'w', encoding='utf-8') as f:
+              f.write(new_html)
+          EOF
+
+      - name: Создать Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "Автозамена кнопок Написать на Госуслуги"
+          title: "Замена кнопок Написать на Госуслуги"
+          body: "Робот автоматически нашел все кнопки «Написать» с почтовыми ссылками (mailto) и заменил их на ссылку на ПОС (https://pos.gosuslugi.ru)."
+          branch: auto-update-buttons
