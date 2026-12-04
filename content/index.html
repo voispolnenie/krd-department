@@ -41,12 +41,25 @@ img { max-width: 100%; }
 .search-box button { background: var(--blue); color: #fff; border: none; padding: 0 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
 .search-box button:hover { background: var(--light-blue); }
 
-/* ================== ГЛАВНОЕ МЕНЮ ================== */
+/* ================== ГЛАВНОЕ МЕНЮ (С ВЫПАДАЮЩИМИ СПИСКАМИ) ================== */
 .main-nav { background: var(--blue); color: #fff; }
 .main-nav .container { display: flex; flex-wrap: wrap; }
-.main-nav a { color: #fff; padding: 14px 20px; font-weight: bold; font-size: 14px; display: block; border-bottom: 3px solid transparent; }
-.main-nav a:hover { background: var(--light-blue); text-decoration: none; }
-.main-nav a.active { background: var(--dark-blue); border-bottom-color: var(--orange); }
+.nav-list { list-style: none; display: flex; margin: 0; padding: 0; }
+.nav-item { position: relative; }
+.nav-item > a { color: #fff; padding: 14px 20px; font-weight: bold; font-size: 14px; display: block; border-bottom: 3px solid transparent; }
+.nav-item > a:hover { background: var(--light-blue); text-decoration: none; }
+.nav-item.active > a { background: var(--dark-blue); border-bottom-color: var(--orange); }
+
+/* Выпадающий список */
+.dropdown { 
+    display: none; position: absolute; top: 100%; left: 0; 
+    background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--orange);
+    min-width: 250px; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.nav-item:hover .dropdown { display: block; }
+.dropdown a { display: block; padding: 10px 15px; color: var(--text); font-size: 13.5px; border-bottom: 1px solid var(--border); }
+.dropdown a:last-child { border-bottom: none; }
+.dropdown a:hover { background: var(--bg-gray); color: var(--dark-blue); text-decoration: none; }
 
 /* ================== ХЛЕБНЫЕ КРОШКИ ================== */
 .breadcrumbs { padding: 15px 0; font-size: 13px; color: #666; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
@@ -57,14 +70,16 @@ img { max-width: 100%; }
 .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .layout { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding-bottom: 60px; align-items: start; }
 
-/* ================== САЙДБАР ================== */
+/* ================== САЙДБАР (КАК НА СКРИНШОТЕ) ================== */
 .sidebar { position: sticky; top: 20px; }
 .menu-toggle { display: none; width: 100%; background: var(--blue); color: #fff; border: none; padding: 12px 16px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 4px; margin-bottom: 15px; text-align: left; }
-.side-card { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 15px; overflow: hidden; background: var(--bg-gray); }
-.side-card h3 { background: var(--blue); color: #fff; padding: 12px 15px; font-size: 14px; margin: 0; font-weight: bold; }
-.side-card ul { list-style: none; padding: 5px 0; }
-.side-card li a { display: block; padding: 10px 15px; font-size: 13.5px; color: var(--text); border-left: 3px solid transparent; }
-.side-card li a:hover { background: #e2e8f0; text-decoration: none; border-left-color: var(--orange); color: var(--dark-blue); }
+.sidebar-header { background: var(--bg-gray); border: 1px solid var(--border); border-bottom: none; padding: 15px; font-weight: bold; color: var(--dark-blue); font-size: 14px; }
+.sidebar-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); }
+.sidebar-list li { border-bottom: 1px solid var(--border); }
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list a { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; color: var(--text); font-size: 13.5px; background: #fff; }
+.sidebar-list a:hover { background: var(--bg-gray); color: var(--dark-blue); text-decoration: none; }
+.sidebar-list .arrow { color: #aaa; font-size: 16px; font-weight: bold; }
 
 /* ================== КОНТЕНТ ================== */
 main { min-width: 0; }
@@ -103,7 +118,7 @@ tr:last-child td { border-bottom: none; }
 td strong { color: var(--dark-blue); }
 td a { font-weight: bold; }
 
-/* Карточки (для руководства) */
+/* Карточки */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 25px; }
 .card { border: 1px solid var(--border); border-radius: 4px; padding: 18px; background: #fff; display: flex; flex-direction: column; }
 .card h3 { font-size: 15.5px; margin-top: 0; margin-bottom: 12px; color: var(--dark-blue); line-height: 1.3; }
@@ -161,7 +176,9 @@ td a { font-weight: bold; }
     .header .container { flex-direction: column; align-items: flex-start; }
     .search-box { width: 100%; }
     .search-box input { flex: 1; }
-    .main-nav .container { flex-direction: column; }
+    .nav-list { flex-direction: column; width: 100%; }
+    .dropdown { position: static; box-shadow: none; border: none; border-left: 3px solid var(--orange); display: none; }
+    .nav-item:hover .dropdown { display: block; }
 }
 </style>
 </head>
@@ -194,15 +211,55 @@ td a { font-weight: bold; }
     </div>
 </header>
 
-<!-- ================== МЕНЮ ================== -->
+<!-- ================== МЕНЮ С ВЫПАДАЮЩИМИ СПИСКАМИ ================== -->
 <nav class="main-nav">
     <div class="container">
-        <a href="#">О Краснодаре</a>
-        <a href="#">Горожанам</a>
-        <a href="#">Администрация</a>
-        <a href="#">Городская Дума</a>
-        <a href="#" class="active">Департаменты</a>
-        <a href="#">Документы</a>
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#">О Краснодаре</a>
+                <div class="dropdown">
+                    <a href="#">Главные новости</a>
+                    <a href="#">История города</a>
+                    <a href="#">Символика</a>
+                    <a href="#">Руководители города</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#">Горожанам</a>
+                <div class="dropdown">
+                    <a href="#">Интернет-приёмная</a>
+                    <a href="#">МФЦ города Краснодара</a>
+                    <a href="#">Номера экстренных служб</a>
+                    <a href="#">Интерактивные карты</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#">Администрация</a>
+                <div class="dropdown">
+                    <a href="#">Структура администрации</a>
+                    <a href="#">Структурные подразделения</a>
+                    <a href="#">Муниципальная служба</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#">Городская Дума</a>
+                <div class="dropdown">
+                    <a href="#">Новости Думы</a>
+                    <a href="#">Депутатский корпус</a>
+                    <a href="#">Комитеты</a>
+                </div>
+            </li>
+            <li class="nav-item active">
+                <a href="#">Департаменты</a>
+            </li>
+            <li class="nav-item">
+                <a href="#">Документы</a>
+                <div class="dropdown">
+                    <a href="#">Документы администрации</a>
+                    <a href="#">Документы городской Думы</a>
+                </div>
+            </li>
+        </ul>
     </div>
 </nav>
 
@@ -219,50 +276,23 @@ td a { font-weight: bold; }
 <!-- ================== ОСНОВНОЙ КОНТЕНТ ================== -->
 <div class="container layout">
 
-    <!-- САЙДБАР -->
+    <!-- САЙДБАР (КАК НА СКРИНШОТЕ) -->
     <aside class="sidebar" id="sidebar">
         <button class="menu-toggle" id="menuToggle">☰ Меню раздела</button>
         <div class="side-col" id="sideCol">
-            <div class="side-card">
-                <h3>О департаменте</h3>
-                <ul>
-                    <li><a href="#about">О департаменте</a></li>
-                    <li><a href="#structure">Структура и контакты</a></li>
-                    <li><a href="#faq">Частые вопросы</a></li>
-                </ul>
-            </div>
-            <div class="side-card">
-                <h3>НКО и субсидии</h3>
-                <ul>
-                    <li><a href="#subs">Программа «Развитие гражданского общества»</a></li>
-                    <li><a href="#subs-mech">Субсидии НКО: конкурс и отчётность</a></li>
-                    <li><a href="#nko-otchet">Отчётность НКО в Минюст</a></li>
-                </ul>
-            </div>
-            <div class="side-card">
-                <h3>Территории</h3>
-                <ul>
-                    <li><a href="#tos">ТОС: что это и как создать</a></li>
-                    <li><a href="#tos-competition">Конкурс «Лучший орган ТОС»</a></li>
-                </ul>
-            </div>
-            <div class="side-card">
-                <h3>Инициативные проекты</h3>
-                <ul>
-                    <li><a href="#ip">Как предложить проект</a></li>
-                    <li><a href="#ip-steps">Этапы реализации</a></li>
-                    <li><a href="#ip-2026">Проекты 2026 года</a></li>
-                    <li><a href="#docs">Нормативные документы</a></li>
-                </ul>
-            </div>
-            <div class="side-card">
-                <h3>Обществу</h3>
-                <ul>
-                    <li><a href="#parties">Политические партии</a></li>
-                    <li><a href="#councils">Общественные советы</a></li>
-                    <li><a href="#news">Новости</a></li>
-                </ul>
-            </div>
+            <div class="sidebar-header">Департамент внутренней политики</div>
+            <ul class="sidebar-list">
+                <li><a href="#about">О департаменте <span class="arrow">›</span></a></li>
+                <li><a href="#structure">Структура департамента <span class="arrow">›</span></a></li>
+                <li><a href="#subs">Подведомственные организации <span class="arrow">›</span></a></li>
+                <li><a href="#faq">Часто задаваемые вопросы <span class="arrow">›</span></a></li>
+                <li><a href="#tos">Инициативные проекты <span class="arrow">›</span></a></li>
+                <li><a href="#parties">Общественные советы при главе <span class="arrow">›</span></a></li>
+                <li><a href="#parties">Политические партии <span class="arrow">›</span></a></li>
+                <li><a href="#national">Межнациональные отношения <span class="arrow">›</span></a></li>
+                <li><a href="#students">Иностранные обучающиеся <span class="arrow">›</span></a></li>
+                <li><a href="#tos">Территориальное общественное самоуправление <span class="arrow">›</span></a></li>
+            </ul>
         </div>
     </aside>
 
@@ -283,7 +313,7 @@ td a { font-weight: bold; }
                 </div>
                 <div>
                     <div class="label">E-mail</div>
-                    <div class="value"><a href="mailto:priem@krd.ru">priem@krd.ru</a></div>
+                    <div class="value"><a href="mailto:pers@krd.ru">pers@krd.ru</a></div>
                 </div>
             </div>
             <button class="btn" onclick="document.getElementById('modal-app').classList.add('open')">Записаться на приём</button>
@@ -313,7 +343,7 @@ td a { font-weight: bold; }
             </div>
         </section>
 
-        <!-- ================== СТРУКТУРА (ПОЛНЫЙ СПИСОК ИЗ ТАБЛИЦ) ================== -->
+        <!-- ================== СТРУКТУРА ================== -->
         <section id="structure">
             <h2>Структура и контакты</h2>
             
@@ -545,6 +575,7 @@ td a { font-weight: bold; }
         <div class="modal-row"><span class="k">Телефон</span><span><a href="tel:+78612558886">+7 (861) 255-88-86</a></span></div>
         <div class="modal-row"><span class="k">График</span><span>пн–пт с 9:00 до 18:00, пт до 16:45</span></div>
         <div class="modal-row"><span class="k">Адрес</span><span>ул. Красная, 122, каб. 501</span></div>
+        <div class="modal-row"><span class="k">E-mail</span><span><a href="mailto:pers@krd.ru">pers@krd.ru</a></span></div>
     </div>
 </div>
 
@@ -554,7 +585,7 @@ document.getElementById('menuToggle').addEventListener('click', function() {
     document.getElementById('sidebar').classList.toggle('open');
 });
 
-// Аккордеон FAQ
+// Аккордеон FAQ (оставляем, так как вопросы должны раскрываться)
 document.querySelectorAll('.faq details').forEach(item => {
     item.addEventListener('toggle', function() {
         if (this.open) {
