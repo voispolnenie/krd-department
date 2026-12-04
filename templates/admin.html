@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Редактор</title></head>
+<body style="margin:0; padding:20px; font-family:sans-serif;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h2 style="margin:0;">Редактор кода страницы</h2>
+        <a href="/" target="_blank">Посмотреть сайт →</a>
+    </div>
+    <form method="post" style="display:flex; flex-direction:column; height:85vh;">
+        <input type="text" name="commit_msg" value="Обновление текста и кнопок" style="padding:8px; margin-bottom:10px; border:1px solid #ccc;" required>
+        <textarea name="html" style="flex-grow:1; width:100%; font-family:monospace; font-size:14px; padding:10px; border:1px solid #ccc; resize:none;" required>{{ html }}</textarea>
+        <div style="margin-top:15px;">
+            <button type="submit" style="background:#1a5d9e; color:white; padding:12px 24px; border:none; font-size:16px; cursor:pointer; border-radius:4px;">Сохранить и опубликовать</button>
+        </div>
+    </form>
+</body>
+</html>
