@@ -103,11 +103,12 @@ tr:last-child td { border-bottom: none; }
 
 /* Карточки */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 25px; }
-.card { border: 1px solid var(--border); border-radius: 4px; padding: 18px; background: #fff; }
-.card h3 { font-size: 16px; margin-top: 0; margin-bottom: 10px; color: var(--dark-blue); }
-.card .person { font-weight: bold; font-size: 15px; margin-bottom: 5px; }
-.card .meta { font-size: 13.5px; color: #555; line-height: 1.5; margin-bottom: 10px; }
-.card .btn { padding: 8px 16px; font-size: 13px; }
+.card { border: 1px solid var(--border); border-radius: 4px; padding: 18px; background: #fff; display: flex; flex-direction: column; }
+.card h3 { font-size: 15.5px; margin-top: 0; margin-bottom: 12px; color: var(--dark-blue); line-height: 1.3; }
+.card .person { font-weight: bold; font-size: 14.5px; margin-bottom: 2px; color: var(--dark-blue); }
+.card .role { font-size: 12.5px; color: #888; margin-bottom: 10px; }
+.card .meta { font-size: 13.5px; color: #555; line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
+.card .btn { padding: 8px 16px; font-size: 13px; align-self: flex-start; margin-top: auto; }
 
 /* Правовая основа */
 .law-base { background: #eef4fb; border: 1px solid #cfe0f2; border-radius: 4px; padding: 12px 15px; margin: 15px 0 25px; font-size: 13px; }
@@ -314,29 +315,103 @@ tr:last-child td { border-bottom: none; }
             </div>
         </section>
 
-        <!-- ================== СТРУКТУРА ================== -->
+        <!-- ================== СТРУКТУРА (ПОЛНЫЙ СПИСОК) ================== -->
         <section id="structure">
             <h2>Структура и контакты</h2>
+            
             <div class="cards">
+                <!-- Руководство -->
                 <div class="card">
-                    <h3>Руководство</h3>
+                    <h3>Руководство департамента</h3>
                     <div class="person">Бородавка Александр Анатольевич</div>
-                    <div class="meta">Директор департамента</div>
+                    <div class="role">директор департамента</div>
                     <div class="person">Ефременко Виктория Геннадьевна</div>
-                    <div class="meta">Первый заместитель</div>
-                    <div class="meta">ул. Красная, 122, каб. 501<br><a href="tel:+78612558886">+7 (861) 255-88-86</a></div>
+                    <div class="role">первый заместитель директора</div>
+                    <div class="person">Кулинич О. В., Плачковский Д. В., Щеглов Г. Н.</div>
+                    <div class="role">заместители директора</div>
+                    <div class="meta">
+                        ул. Красная, 122, каб. 501<br>
+                        <a href="tel:+78612558886">+7 (861) 255-88-86</a>, <a href="tel:+78612556658">+7 (861) 255-66-58</a>
+                    </div>
                     <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
                 </div>
+
+                <!-- Отдел 1 -->
                 <div class="card">
-                    <h3>Отдел по сопровождению общественных проектов</h3>
+                    <h3>1. Отдел по сопровождению общественных проектов</h3>
+                    <div class="role">НКО, общественные советы, субсидии</div>
                     <div class="person">Филатов Антон Владимирович</div>
-                    <div class="meta">ул. Красная, 122, каб. 117, 103<br><a href="tel:+78612558998">+7 (861) 255-89-98</a></div>
+                    <div class="role">начальник отдела</div>
+                    <div class="meta">
+                        ул. Красная, 122, каб. 117, 103<br>
+                        <a href="tel:+78612558998">+7 (861) 255-89-98</a><br>
+                        <a href="tel:+78612556533">+7 (861) 255-65-33</a><br>
+                        <a href="tel:+78612597332">+7 (861) 259-73-32</a>
+                    </div>
                     <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
                 </div>
+
+                <!-- Отдел 2 -->
                 <div class="card">
-                    <h3>Отдел по развитию форм участия населения</h3>
+                    <h3>2. Отдел по развитию форм участия населения в местном самоуправлении</h3>
+                    <div class="role">ТОС, территориальные центры, инициативные проекты</div>
                     <div class="person">Кумаева Ольга Николаевна</div>
-                    <div class="meta">ул. Ставропольская, 174, каб. 2–3<br><a href="tel:+78612390003">+7 (861) 239-00-03</a></div>
+                    <div class="role">начальник отдела</div>
+                    <div class="meta">
+                        ул. Ставропольская, 174, каб. 2–3<br>
+                        <a href="tel:+78612390003">+7 (861) 239-00-03</a><br>
+                        <a href="tel:+78612390006">+7 (861) 239-00-06</a><br>
+                        <a href="tel:+78612395276">+7 (861) 239-52-76</a>
+                    </div>
+                    <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
+                </div>
+
+                <!-- Отдел 3 -->
+                <div class="card">
+                    <h3>3. Отдел по работе с политическими партиями и общественно-политическому мониторингу</h3>
+                    <div class="person">Кодинец Иван Александрович</div>
+                    <div class="role">начальник отдела</div>
+                    <div class="meta">
+                        ул. Красная, 122, каб. 113<br>
+                        ул. Будённого, 141, каб. 5<br>
+                        <a href="tel:+78612557263">+7 (861) 255-72-63</a><br>
+                        <a href="tel:+78612189415">+7 (861) 218-94-15</a>
+                    </div>
+                    <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
+                </div>
+
+                <!-- Отдел 4 -->
+                <div class="card">
+                    <h3>4. Отдел по межнациональным отношениям и делам религий</h3>
+                    <div class="person">Серопян Михаил Хачатурович</div>
+                    <div class="role">начальник отдела</div>
+                    <div class="meta">
+                        ул. Будённого, 141, каб. 1–5<br>
+                        <a href="tel:+78612554994">+7 (861) 255-49-94</a><br>
+                        <a href="tel:+78612189404">+7 (861) 218-94-04</a><br>
+                        <a href="tel:+78612189412">+7 (861) 218-94-12</a>
+                    </div>
+                    <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
+                </div>
+
+                <!-- Подведомственные 1 -->
+                <div class="card">
+                    <h3>МКУ «Аппарат Общественной палаты города Краснодара»</h3>
+                    <div class="meta">
+                        ул. Коммунаров, 8<br>
+                        <a href="tel:+78612682443">+7 (861) 268-24-43</a><br>
+                        <a href="mailto:opkrasnodar@bk.ru">opkrasnodar@bk.ru</a>
+                    </div>
+                    <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
+                </div>
+
+                <!-- Подведомственные 2 -->
+                <div class="card">
+                    <h3>МКУ «Общественно-информационный центр города Краснодара»</h3>
+                    <div class="meta">
+                        ул. Красноармейская, 53<br>
+                        <a href="tel:+78612551298">+7 (861) 255-12-98</a>
+                    </div>
                     <a href="https://pos.gosuslugi.ru" target="_blank" class="btn">Написать</a>
                 </div>
             </div>
