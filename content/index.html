@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Департамент внутренней политики — Официальный Интернет-портал администрации Краснодара</title>
+<style>
+:root{
+  --blue:#1a5d9e;
+  --blue-2:#1e6bb0;
+  --blue-dark:#0f3f6e;
+  --orange:#e87724;
+  --grey-bg:#f4f6f8;
+  --border:#d9e2ec;
+  --text:#22303f;
+  --muted:#6a7a8c;
+  --law:#5b9bd5;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;color:var(--text);background:#fff;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;color:var(--orange)}
+h1,h2,h3,h4{color:var(--blue-dark);font-weight:700;margin:0}
+img{max-width:100%}
+
+/* ---------- сервисная строка ---------- */
+.service-bar{
+  background:#eef2f7;border-bottom:1px solid var(--border);
+  font-size:12.5px;color:var(--muted);
+}
+.service-bar .inner{
+  max-width:1240px;margin:0 auto;padding:5px 20px;
+  display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;
+}
+.service-bar a{color:#4d6c8e}
+.service-bar a:hover{color:var(--orange)}
+.service-bar .divider{color:#b6c3d1}
+
+/* ---------- шапка ---------- */
+.site-header{background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{
+  max-width:1240px;margin:0 auto;padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:56px;height:56px;flex-shrink:0;
+  border-radius:50%;
+  background:#fff;border:2px solid var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue);font-weight:700;font-size:22px;line-height:1;
+}
+.brand-text{line-height:1.05}
+.brand-text .city{font-size:25px;font-weight:700;color:var(--blue-dark);letter-spacing:-.5px}
+.brand-text .sub{font-size:13px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+
+.search{display:flex;align-items:stretch;max-width:420px;flex:1 1 260px;min-width:220px}
+.search input{
+  flex:1;padding:8px 12px;border:1px solid var(--border);border-right:none;
+  font-size:14px;font-family:inherit;border-radius:3px 0 0 3px;outline:none;
+  color:var(--text);background:#fff;
+}
+.search input:focus{border-color:var(--blue)}
+.search button{
+  width:42px;border:1px solid var(--blue);background:var(--blue);
+  color:#fff;border-radius:0 3px 3px 0;cursor:pointer;font-size:15px;
+}
+.search button:hover{background:var(--blue-2)}
+
+/* ---------- главное меню ---------- */
+.main-nav{background:var(--blue-dark);position:relative;z-index:50}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:0 20px;
+  display:flex;flex-wrap:wrap;
+}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.main-nav > .nav-inner > ul > li{position:relative}
+.main-nav > .nav-inner > ul > li > a{
+  display:block;color:#fff;font-size:13.5px;padding:12px 14px;line-height:1.3;
+  border-bottom:3px solid transparent;text-decoration:none;
+}
+.main-nav > .nav-inner > ul > li > a:hover,
+.main-nav > .nav-inner > ul > li.open > a{
+  background:rgba(255,255,255,.08);border-bottom-color:var(--orange);text-decoration:none;color:#fff;
+}
+.main-nav > .nav-inner > ul > li > a.active{border-bottom-color:var(--orange);background:rgba(255,255,255,.1)}
+.dropdown{
+  position:absolute;top:100%;left:0;min-width:270px;
+  background:#fff;border:1px solid var(--border);border-top:3px solid var(--orange);
+  box-shadow:0 8px 18px rgba(15,63,110,.15);display:none;padding:6px 0;z-index:60;
+}
+.main-nav li.open > .dropdown{display:block}
+.dropdown a{
+  display:block;padding:8px 16px;font-size:13.5px;color:var(--text);
+  text-decoration:none;line-height:1.4;
+}
+.dropdown a:hover{background:var(--grey-bg);color:var(--blue);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--blue-dark);color:#fff;border:none;
+  padding:12px 20px;font-size:15px;font-family:inherit;cursor:pointer;width:100%;text-align:left;
+}
+
+/* ---------- хлебные крошки ---------- */
+.breadcrumbs{
+  background:#fff;border-bottom:1px solid var(--border);font-size:13px;
+}
+.breadcrumbs .inner{
+  max-width:1240px;margin:0 auto;padding:10px 20px;
+  display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);
+}
+.breadcrumbs a{color:var(--blue)}
+.breadcrumbs .sep{color:#a9b8c8}
+.breadcrumbs .current{color:var(--text);font-weight:700}
+
+/* ---------- каркас ---------- */
+.layout{
+  max-width:1240px;margin:0 auto;padding:24px 20px 60px;
+  display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start;
+}
+
+/* ---------- сайдбар ---------- */
+.sidebar{position:sticky;top:16px;align-self:start}
+.menu-toggle{
+  display:none;width:100%;background:var(--blue);color:#fff;border:none;
+  padding:12px 16px;font-size:15px;font-weight:600;font-family:inherit;
+  cursor:pointer;border-radius:3px;text-align:left;margin-bottom:14px;
+}
+.menu-toggle:hover{background:var(--blue-2)}
+.side-card{
+  border:1px solid var(--border);border-radius:4px;background:var(--grey-bg);
+  margin-bottom:14px;overflow:hidden;
+}
+.side-card h3{
+  font-size:13.5px;background:var(--blue);color:#fff;
+  padding:9px 14px;margin:0;font-weight:700;
+}
+.side-card ul{list-style:none;margin:0;padding:8px 0}
+.side-card li{margin:0}
+.side-card li a{
+  display:block;padding:6px 16px;font-size:13.5px;line-height:1.45;
+  color:var(--text);border-left:3px solid transparent;text-decoration:none;
+}
+.side-card li a:hover{background:#e6edf5;color:var(--blue);text-decoration:none}
+.side-card li a.active{
+  background:#fff;border-left-color:var(--orange);
+  color:var(--blue);font-weight:700;
+}
+
+/* ---------- основной контент ---------- */
+main{min-width:0}
+h1{font-size:28px;line-height:1.25;margin-bottom:8px}
+h2{
+  font-size:21px;line-height:1.3;margin:0 0 18px;
+  padding-bottom:10px;position:relative;
+}
+h2::after{
+  content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;
+  background:var(--orange);border-radius:1px;
+}
+h3{font-size:17px;margin:22px 0 10px;line-height:1.35}
+h4{font-size:15px;margin:16px 0 8px}
+section{scroll-margin-top:20px;margin-bottom:44px;padding-top:4px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:5px}
+.lead{font-size:16px;line-height:1.65;margin-bottom:22px}
+.lead p{margin-bottom:10px}
+
+/* ---------- плашка-примечание (жёлтая) ---------- */
+.note{
+  background:#fdf6e3;border-left:4px solid var(--orange);
+  padding:10px 14px;border-radius:3px;font-size:13px;
+  line-height:1.55;color:#6b5210;margin:14px 0;
+}
+.note .ico{margin-right:6px}
+.note-global{
+  background:#fdf6e3;border-left:4px solid var(--orange);
+  padding:10px 20px;font-size:13px;line-height:1.55;color:#6b5210;
+}
+.note-global .inner{max-width:1240px;margin:0 auto}
+
+/* ---------- контактная плашка ---------- */
+.contact-card{
+  border:1px solid var(--border);border-left:4px solid var(--orange);
+  background:var(--grey-bg);border-radius:4px;
+  padding:16px 20px;margin:16px 0 24px;
+}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px 24px;margin-bottom:14px;
+}
+.contact-grid .label{
+  font-size:11px;letter-spacing:.05em;color:var(--muted);
+  text-transform:uppercase;font-weight:700;margin-bottom:2px;
+}
+.contact-grid .value{font-size:14.5px;line-height:1.5}
+.contact-grid .value a{font-weight:700}
+.btn{
+  display:inline-block;background:var(--blue);color:#fff;border:none;
+  border-radius:4px;padding:9px 20px;font-size:14px;font-weight:600;
+  font-family:inherit;cursor:pointer;text-decoration:none;
+}
+.btn:hover{background:var(--blue-2);color:#fff;text-decoration:none}
+.btn-outline{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.btn-small{padding:6px 14px;font-size:13px}
+
+/* ---------- шаги и ссылки на статьи ---------- */
+.num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;min-width:24px;flex:0 0 24px;
+  border-radius:50%;background:var(--blue);color:#fff;
+  font-size:13px;font-weight:700;line-height:1;margin-top:2px;
+}
+.law-ref{
+  display:inline-block;white-space:nowrap;
+  background:var(--law);color:#fff;
+  font-size:12px;line-height:1.5;
+  padding:1px 6px;border-radius:3px;text-decoration:none;
+}
+.law-ref:hover{background:#3f81bd;color:#fff;text-decoration:none}
+
+ol.steps{list-style:none;margin:0 0 16px;padding:0}
+ol.steps > li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 0;border-bottom:1px solid var(--border);
+}
+ol.steps > li:last-child{border-bottom:none}
+.step-body{flex:1 1 auto;min-width:0}
+.step-body p:last-child{margin-bottom:0}
+
+/* ---------- карточки структуры ---------- */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;margin-bottom:18px;
+}
+.card{
+  border:1px solid var(--border);border-radius:4px;
+  padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:8px;
+}
+.card-lead{border-top:3px solid var(--orange);background:#fbfcfe}
+.card h3{margin:0;font-size:15.5px;line-height:1.35;color:var(--blue-dark)}
+.card .person{font-weight:700;color:var(--blue-dark);font-size:14.5px;line-height:1.35}
+.card .role{font-size:12.5px;color:var(--muted);margin-top:-4px}
+.card .meta{font-size:13.5px;line-height:1.55;color:#3a4a5c}
+.card .meta .row{margin-bottom:3px}
+.card .phones{display:flex;flex-wrap:wrap;gap:2px 10px}
+.card .phones a{font-weight:700}
+.card .btn{align-self:flex-start;margin-top:auto;padding:7px 16px;font-size:13px}
+
+/* ---------- таблицы ---------- */
+.table-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:4px;margin-bottom:14px;
+}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{background:var(--blue);color:#fff;font-weight:700;font-size:13px;line-height:1.35}
+tbody tr:nth-child(even){background:#f7f9fb}
+tbody tr:last-child td{border-bottom:none}
+td .sum{font-weight:700;color:var(--blue-dark)}
+td .places{color:var(--muted);font-size:12px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+
+/* ---------- правовая основа ---------- */
+.law-base{
+  background:#eef4fb;border:1px solid #cfe0f2;border-radius:3px;
+  padding:10px 12px;font-size:12.5px;line-height:1.65;margin:10px 0 18px;
+}
+.law-base .t{
+  display:block;font-weight:700;color:var(--blue-dark);
+  font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;
+}
+.law-base .law-ref{margin:2px 4px 2px 0}
+
+/* ---------- выноски ---------- */
+.callout{
+  border:1px solid #cfe0f2;background:#f2f8fd;
+  border-left:4px solid var(--blue);border-radius:3px;
+  padding:12px 16px;margin:0 0 16px;font-size:14px;
+}
+.callout.warn{background:#fff8e8;border-color:#f0d99b;border-left-color:var(--orange)}
+.callout p:last-child{margin-bottom:0}
+
+/* ---------- FAQ ---------- */
+.faq details{
+  border:1px solid var(--border);border-radius:3px;margin-bottom:8px;background:#fff;
+}
+.faq details[open]{border-color:#bcd3ea}
+.faq summary{
+  cursor:pointer;padding:12px 40px 12px 14px;font-weight:700;color:var(--blue-dark);
+  font-size:14.5px;list-style:none;position:relative;line-height:1.4;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:var(--orange);font-weight:400;line-height:1;
+}
+.faq details[open] summary::after{content:"–"}
+.faq .answer{padding:0 14px 14px;font-size:14px;line-height:1.62}
+.faq .answer ol,.faq .answer ul{margin:6px 0}
+.faq .answer p:last-child{margin-bottom:0}
+
+/* ---------- новости ---------- */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.news-card{
+  border:1px solid var(--border);border-radius:4px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;background:#fff;
+}
+.news-card .date{font-size:12.5px;color:var(--muted)}
+.news-card .title{font-size:15px;font-weight:700;line-height:1.4;color:var(--blue-dark);margin:0}
+.news-card .btn{align-self:flex-start;margin-top:auto;padding:6px 14px;font-size:13px}
+
+/* ---------- футер ---------- */
+.site-footer{background:var(--blue-dark);color:#c8d6e6;font-size:13.5px;margin-top:20px}
+.footer-cols{
+  max-width:1240px;margin:0 auto;padding:32px 20px 24px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;
+}
+.site-footer h4{color:#fff;margin:0 0 10px;font-size:14px}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:6px;line-height:1.45}
+.site-footer a{color:#c8d6e6}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid #205283;padding:16px 20px;
+  font-size:12.5px;line-height:1.6;
+}
+.footer-bottom .inner{
+  max-width:1240px;margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+}
+.footer-bottom .cc{display:inline-flex;align-items:center;gap:6px}
+.footer-bottom .badge-12{
+  display:inline-block;border:1px solid #c8d6e6;border-radius:3px;
+  padding:0 5px;font-weight:700;font-size:11.5px;
+}
+.footer-bottom button.linklike{
+  background:none;border:none;color:#c8d6e6;font-family:inherit;
+  font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline;
+}
+.footer-bottom button.linklike:hover{color:#fff}
+
+/* ---------- модальные окна ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(9,25,45,.6);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:300;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:#fff;border-radius:4px;max-width:480px;width:100%;
+  padding:22px 24px 20px;position:relative;
+  box-shadow:0 16px 42px rgba(0,0,0,.3);
+}
+.modal-box h3{margin:0 0 14px;font-size:19px;color:var(--blue-dark)}
+.modal-close{
+  position:absolute;top:6px;right:10px;background:none;border:none;
+  font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px;
+}
+.modal-close:hover{color:var(--blue-dark)}
+.modal-row{display:flex;gap:10px;font-size:14.5px;margin-bottom:8px;line-height:1.5}
+.modal-row .k{color:var(--muted);flex:0 0 90px}
+.modal-form label{
+  display:block;font-size:12.5px;color:var(--muted);
+  font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px;
+}
+.modal-form input,
+.modal-form select,
+.modal-form textarea{
+  width:100%;padding:8px 10px;border:1px solid var(--border);
+  border-radius:3px;font-size:14px;font-family:inherit;color:var(--text);
+  background:#fff;outline:none;
+}
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus{border-color:var(--blue)}
+.modal-form textarea{resize:vertical;min-height:70px}
+.modal-form .actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end}
+.modal-note{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- cookie ---------- */
+.cookie{
+  position:fixed;left:0;right:0;bottom:0;
+  background:#f5f8fb;border-top:1px solid var(--border);
+  padding:12px 20px;font-size:13px;line-height:1.5;color:var(--text);
+  z-index:250;box-shadow:0 -2px 10px rgba(15,63,110,.08);
+}
+.cookie.hidden{display:none}
+.cookie .inner{
+  max-width:1240px;margin:0 auto;
+  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.cookie p{margin:0;flex:1 1 480px}
+.cookie .btn{flex-shrink:0}
+
+/* ---------- адаптив ---------- */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;gap:18px}
+  .sidebar{position:static}
+  .menu-toggle{display:block}
+  .sidebar .side-col{display:none}
+  .sidebar.open .side-col{display:block}
+  h1{font-size:24px}
+  h2{font-size:19px}
+  .brand-text .city{font-size:21px}
+}
+@media (max-width:800px){
+  .nav-inner{padding:0}
+  .nav-toggle{display:block}
+  .main-nav > .nav-inner > ul{display:none;flex-direction:column;width:100%}
+  .main-nav.nav-open > .nav-inner > ul{display:flex}
+  .main-nav > .nav-inner > ul > li > a{padding:11px 18px;border-bottom:1px solid #205283}
+  .dropdown{position:static;box-shadow:none;border-top:none;border-left:3px solid var(--orange);min-width:0}
+  .search{max-width:100%;flex:1 1 100%}
+  .header-inner{padding:14px 16px}
+  .service-bar .inner{justify-content:flex-start;gap:10px}
+}
+@media (max-width:560px){
+  h1{font-size:21px}
+  .contact-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .footer-bottom .inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== ДЕМО-ПЛАШКА ==================== -->
+<div class="note-global">
+  <div class="inner"><span class="ico">✍️</span> Это демонстрационный макет. ФИО и телефоны — со страницы «Структура департамента» krd.ru; e-mail — заполнители; плашки-примечания при переносе в CMS удаляются.</div>
+</div>
+
+<!-- ==================== СЕРВИСНАЯ СТРОКА ==================== -->
+<div class="service-bar">
+  <div class="inner">
+    <a href="#">English</a>
+    <span class="divider">·</span>
+    <a href="#" id="viToggle">Версия для слабовидящих</a>
+    <span class="divider">·</span>
+    <a href="#">Связь с администрацией</a>
+    <span class="divider">·</span>
+    <a href="#">Личный кабинет</a>
+  </div>
+</div>
+
+<!-- ==================== ШАПКА ==================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">К</span>
+      <span class="brand-text">
+        <span class="city">Краснодар</span>
+        <span class="sub">Администрация</span>
+      </span>
+    </a>
+    <form class="search" onsubmit="return false;" role="search">
+      <input type="search" placeholder="Поиск по порталу" aria-label="Поиск по порталу">
+      <button type="submit" aria-label="Найти">🔍</button>
+    </form>
+  </div>
+</header>
+
+<!-- ==================== ГЛАВНОЕ МЕНЮ ==================== -->
+<nav class="main-nav" id="mainNav" aria-label="Главное меню портала">
+  <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false">☰ Меню портала</button>
+  <div class="nav-inner">
+    <ul>
+      <li>
+        <a href="#" class="active">Администрация и городская Дума Краснодара</a>
+        <div class="dropdown">
+          <a href="#">Глава города</a>
+          <a href="#">Структура администрации</a>
+          <a href="#">Городская Дума</a>
+          <a href="#">Структурные подразделения</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">О Краснодаре</a>
+        <div class="dropdown">
+          <a href="#">История города</a>
+          <a href="#">Символика</a>
+          <a href="#">Статистика и география</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Горожанам</a>
+        <div class="dropdown">
+          <a href="#">ЖКХ и благоустройство</a>
+          <a href="#">Социальная поддержка</a>
+          <a href="#">Территориальное общественное самоуправление</a>
+          <a href="#">Инициативные проекты</a>
+        </div>
+      </li>
+      <li><a href="#">Бизнесу</a></li>
+      <li><a href="#">Администрация</a></li>
+      <li><a href="#">Городская Дума</a></li>
+      <li><a href="#">Документы</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== ХЛЕБНЫЕ КРОШКИ ==================== -->
+<div class="breadcrumbs">
+  <div class="inner">
+    <a href="#">Главная</a>
+    <span class="sep">→</span>
+    <a href="#">Администрация</a>
+    <span class="sep">→</span>
+    <a href="#">Структурные подразделения администрации</a>
+    <span class="sep">→</span>
+    <span class="current">Департамент внутренней политики</span>
+  </div>
+</div>
+
+<!-- ==================== КАРКАС ==================== -->
+<div class="layout" id="top">
+
+  <!-- ---------- САЙДБАР ---------- -->
+  <aside class="sidebar" id="sidebar">
+    <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="sideCol">☰ Меню раздела</button>
+    <div class="side-col" id="sideCol">
+      <div class="side-card">
+        <h3>О департаменте</h3>
+        <ul>
+          <li><a href="#about">О департаменте</a></li>
+          <li><a href="#structure">Структура и контакты</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>НКО и субсидии</h3>
+        <ul>
+          <li><a href="#subs">Программа «Развитие гражданского общества»</a></li>
+          <li><a href="#subs-mech">Субсидии НКО: конкурс и отчётность</a></li>
+          <li><a href="#nko-otchet">Отчётность НКО в Минюст</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>Территории</h3>
+        <ul>
+          <li><a href="#tos">ТОС: что это и как создать</a></li>
+          <li><a href="#tos-competition">Конкурс «Лучший орган ТОС»</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>Инициативные проекты</h3>
+        <ul>
+          <li><a href="#ip">Как предложить проект</a></li>
+          <li><a href="#ip-steps">Этапы реализации</a></li>
+          <li><a href="#ip-2026">Проекты 2026 года</a></li>
+          <li><a href="#docs">Нормативные документы</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>Обществу</h3>
+        <ul>
+          <li><a href="#parties">Политические партии</a></li>
+          <li><a href="#councils">Общественные советы</a></li>
+          <li><a href="#news">Новости</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>Межнациональные отношения</h3>
+        <ul>
+          <li><a href="#national">Национально-культурные объединения</a></li>
+          <li><a href="#students">Иностранные обучающиеся</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ---------- ОСНОВНОЙ КОНТЕНТ ---------- -->
+  <main>
+
+    <h1>Департамент внутренней политики</h1>
+
+    <!-- контактная плашка -->
+    <div class="contact-card">
+      <div class="contact-grid">
+        <div>
+          <div class="label">Адрес</div>
+          <div class="value">350000, г. Краснодар, ул. Красная, 122</div>
+        </div>
+        <div>
+          <div class="label">Приёмная</div>
+          <div class="value">
+            <a href="tel:+78612558886">+7 (861) 255-88-86</a>,<br>
+            <a href="tel:+78612556658">+7 (861) 255-66-58</a>
+          </div>
+        </div>
+        <div>
+          <div class="label">Кабинет и часы приёма</div>
+          <div class="value">каб. 501, пн–пт 9:00–18:00,<br>пт до 16:45</div>
+        </div>
+        <div>
+          <div class="label">E-mail</div>
+          <div class="value"><a href="mailto:priem@krd.ru">priem@krd.ru</a></div>
+        </div>
+      </div>
+      <button class="btn" type="button" data-open="modal-appointment">Записаться на приём</button>
+    </div>
+
+    <!-- вступление -->
+    <div class="lead">
+      <p>Мы помогаем жителям Краснодара самим решать то, что касается их двора, микрорайона и города: создавать ТОС, продвигать инициативные проекты, объединяться в общественные организации.</p>
+      <p>К нам можно обратиться за субсидией для НКО, к нам согласовывают публичные мероприятия, нас поддерживают общественные советы и национально-культурные объединения. Не знаете, с чего начать? Позвоните в приёмную: <a href="tel:+78612558886">255-88-86</a> — подскажем нужный отдел.</p>
+    </div>
+
+    <!-- ==================== О ДЕПАРТАМЕНТЕ ==================== -->
+    <section id="about">
+      <h2>О департаменте</h2>
+      <p>Департамент — прямая линия связи между администрацией Краснодара и городским сообществом. Мы делаем так, чтобы инициатива жителей доходила до города и превращалась в конкретный результат: новый сквер, отремонтированный проезд, работающее ТОС, поддержку активной организации.</p>
+
+      <h3>Направления работы</h3>
+      <ul>
+        <li>ТОС <a class="law-ref" href="#docs">ст. 50 33-ФЗ</a></li>
+        <li>инициативные проекты <a class="law-ref" href="#docs">ст. 49 33-ФЗ</a></li>
+        <li>субсидии НКО по программе «Развитие гражданского общества»</li>
+        <li>общественные советы</li>
+        <li>межнациональные отношения</li>
+        <li>работа с политическими партиями</li>
+        <li>согласование публичных мероприятий</li>
+      </ul>
+
+      <h3>Полномочия</h3>
+      <p>Полномочия департамента определены Положением о департаменте — постановление администрации муниципального образования город Краснодар от 21.12.2020 № 5562 (в ред. от 15.06.2026 № 3691). <a class="law-ref" href="#">Положение о департаменте</a></p>
+
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> прикрепить PDF Положения и актуальную редакцию; проверить ссылку на карточку документа в блоке «Нормативные документы».</div>
+    </section>
+
+    <!-- ==================== СТРУКТУРА И КОНТАКТЫ ==================== -->
+    <section id="structure">
+      <h2>Структура и контакты</h2>
+
+      <div class="cards">
+        <div class="card card-lead">
+          <h3>Руководство департамента</h3>
+          <div>
+            <div class="person">Бородавка Александр Анатольевич</div>
+            <div class="role">директор департамента</div>
+          </div>
+          <div>
+            <div class="person">Ефременко Виктория Геннадьевна</div>
+            <div class="role">первый заместитель директора</div>
+          </div>
+          <div>
+            <div class="person">Кулинич О. В., Плачковский Д. В., Щеглов Г. Н.</div>
+            <div class="role">заместители директора</div>
+          </div>
+          <div class="meta">
+            <div class="row">ул. Красная, 122, каб. 501</div>
+            <div class="phones">
+              <a href="tel:+78612558886">+7 (861) 255-88-86</a>
+              <a href="tel:+78612556658">+7 (861) 255-66-58</a>
+            </div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru">Написать</a>
+        </div>
+
+        <div class="card">
+          <h3>1. Отдел по сопровождению общественных проектов</h3>
+          <div class="meta">НКО, общественные советы, субсидии</div>
+          <div class="person">Филатов Антон Владимирович</div>
+          <div class="role">начальник отдела</div>
+          <div class="meta">
+            <div class="row">ул. Красная, 122, каб. 117, 103</div>
+            <div class="phones">
+              <a href="tel:+78612558998">+7 (861) 255-89-98</a>
+              <a href="tel:+78612556533">+7 (861) 255-65-33</a>
+              <a href="tel:+78612597332">+7 (861) 259-73-32</a>
+            </div>
+            <div class="row"><a href="mailto:oprojects@krd.ru">oprojects@krd.ru</a></div>
+          </div>
+          <a class="btn" href="mailto:oprojects@krd.ru">Написать</a>
+        </div>
+
+        <div class="card">
+          <h3>2. Отдел по развитию форм участия населения в местном самоуправлении</h3>
+          <div class="meta">ТОС, территориальные центры, инициативные проекты</div>
+          <div class="person">Кумаева Ольга Николаевна</div>
+          <div class="role">начальник отдела</div>
+          <div class="meta">
+            <div class="row">ул. Ставропольская, 174, каб. 2–3</div>
+            <div class="phones">
+              <a href="tel:+78612390003">+7 (861) 239-00-03</a>
+              <a href="tel:+78612390006">+7 (861) 239-00-06</a>
+              <a href="tel:+78612395276">+7 (861) 239-52-76</a>
+            </div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru?subject=Вопрос%20в%20отдел%20по%20развитию%20форм%20участия%20населения">Написать</a>
+        </div>
+
+        <div class="card">
+          <h3>3. Отдел по работе с политическими партиями и общественно-политическому мониторингу</h3>
+          <div class="person">Кодинец Иван Александрович</div>
+          <div class="role">начальник отдела</div>
+          <div class="meta">
+            <div class="row">ул. Красная, 122, каб. 113</div>
+            <div class="row">ул. Будённого, 141, каб. 5</div>
+            <div class="phones">
+              <a href="tel:+78612557263">+7 (861) 255-72-63</a>
+              <a href="tel:+78612189415">+7 (861) 218-94-15</a>
+            </div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru?subject=Вопрос%20в%20отдел%20по%20работе%20с%20политическими%20партиями">Написать</a>
+        </div>
+
+        <div class="card">
+          <h3>4. Отдел по межнациональным отношениям и делам религий</h3>
+          <div class="person">Серопян Михаил Хачатурович</div>
+          <div class="role">начальник отдела</div>
+          <div class="meta">
+            <div class="row">ул. Будённого, 141, каб. 1–5</div>
+            <div class="phones">
+              <a href="tel:+78612554994">+7 (861) 255-49-94</a>
+              <a href="tel:+78612189404">+7 (861) 218-94-04</a>
+              <a href="tel:+78612189412">+7 (861) 218-94-12</a>
+            </div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru?subject=Вопрос%20в%20отдел%20по%20межнациональным%20отношениям">Написать</a>
+        </div>
+      </div>
+
+      <h3>Подведомственные организации</h3>
+      <div class="cards">
+        <div class="card">
+          <h3>МКУ «Аппарат Общественной палаты города Краснодара»</h3>
+          <div class="meta">
+            <div class="row">ул. Коммунаров, 8</div>
+            <div class="phones"><a href="tel:+78612682443">+7 (861) 268-24-43</a></div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru?subject=Общественная%20палата%20Краснодара">Написать</a>
+        </div>
+        <div class="card">
+          <h3>МКУ «Общественно-информационный центр города Краснодара»</h3>
+          <div class="meta">
+            <div class="row">ул. Красноармейская, 53</div>
+            <div class="phones"><a href="tel:+78612551298">+7 (861) 255-12-98</a></div>
+          </div>
+          <a class="btn" href="mailto:priem@krd.ru?subject=Общественно-информационный%20центр">Написать</a>
+        </div>
+      </div>
+
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> для отделов 2–4 указать реальные e-mail (сейчас кнопка «Написать» ведёт на общий priem@krd.ru — заполнитель). Для отдела 1 e-mail oprojects@krd.ru — заполнитель, требует подтверждения. Для подведомственных МКУ — уточнить почтовые адреса.</div>
+    </section>
+
+    <!-- ==================== СУБСИДИИ НКО ==================== -->
+    <section id="subs">
+      <h2>Программа «Развитие гражданского общества»</h2>
+
+      <p>Муниципальная программа «Развитие гражданского общества» утверждена постановлением администрации муниципального образования город Краснодар от 15.10.2014 № 7471 (в ред. от 22.10.2026). Координатор — департамент внутренней политики, исполнитель — Управление делами администрации. Действует III этап — 2026–2028 гг., суммы не меняются.</p>
+
+      <h3>Размеры субсидий по направлениям</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Направление</th>
+              <th>1-е место, тыс. руб.</th>
+              <th>2-е место, тыс. руб.</th>
+              <th>3-е место, тыс. руб.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Социальная поддержка и защита граждан</td>
+              <td><span class="sum">600</span> <span class="places">×1</span></td>
+              <td><span class="sum">500</span> <span class="places">×1</span></td>
+              <td><span class="sum">400</span> <span class="places">×1</span></td>
+            </tr>
+            <tr>
+              <td>Патриотическое воспитание и ЗОЖ</td>
+              <td><span class="sum">600</span> <span class="places">×2</span></td>
+              <td><span class="sum">500</span> <span class="places">×2</span></td>
+              <td><span class="sum">430</span> <span class="places">×2</span></td>
+            </tr>
+            <tr>
+              <td>Поддержка семьи, материнства, отцовства и детства</td>
+              <td><span class="sum">550</span> <span class="places">×1</span></td>
+              <td><span class="sum">450</span> <span class="places">×1</span></td>
+              <td><span class="sum">400</span> <span class="places">×1</span></td>
+            </tr>
+            <tr>
+              <td>Культура и искусство</td>
+              <td><span class="sum">550</span> <span class="places">×1</span></td>
+              <td><span class="sum">450</span> <span class="places">×1</span></td>
+              <td><span class="sum">400</span> <span class="places">×1</span></td>
+            </tr>
+            <tr>
+              <td>Благотворительность и добровольчество</td>
+              <td><span class="sum">550</span> <span class="places">×1</span></td>
+              <td><span class="sum">450</span> <span class="places">×1</span></td>
+              <td><span class="sum">400</span> <span class="places">×1</span></td>
+            </tr>
+            <tr>
+              <td>Национальные культуры и межнациональные отношения</td>
+              <td><span class="sum">400</span> <span class="places">×2</span></td>
+              <td><span class="sum">300</span> <span class="places">×2</span></td>
+              <td><span class="sum">195</span> <span class="places">×2</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend">×N — число призовых мест по данному направлению.</p>
+
+      <div class="callout warn">
+        <p><strong>Духовно-нравственное воспитание.</strong> В 2026 году поддержка по этому направлению предоставляется не по конкурсу, а по перечню мероприятий по избирательным округам (приложение 36 к программе): 2 837 тыс. руб., не менее 50 мероприятий в год, охват не менее 1 500 человек.</p>
+      </div>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref">постановление администрации от 15.10.2014 № 7471 (ред. от 22.10.2026)</span>
+        <span class="law-ref">постановление администрации от 03.08.2012 № 6516</span>
+      </div>
+    </section>
+
+    <section id="subs-mech">
+      <h2>Субсидии НКО: конкурс и отчётность</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div class="step-body"><p><strong>Конкурсный отбор</strong> — заявка подаётся в департамент в объявленные сроки.</p></div></li>
+        <li><span class="num">2</span><div class="step-body"><p><strong>Соглашение о субсидии</strong> по типовой форме.</p></div></li>
+        <li><span class="num">3</span><div class="step-body"><p><strong>Проведение мероприятий</strong> в соответствии со сметой.</p></div></li>
+        <li><span class="num">4</span><div class="step-body"><p><strong>Отчёт об исполнении сметы</strong> — п. 26 подпрограммы.</p></div></li>
+      </ol>
+
+      <p><strong>Участники:</strong> социально ориентированные НКО, не являющиеся государственными и муниципальными учреждениями.</p>
+
+      <h3>Дополнительно</h3>
+      <ul>
+        <li>информационная поддержка НКО и ТОС в городских СМИ;</li>
+        <li>реестр получателей поддержки — постановление администрации от 03.08.2012 № 6516.</li>
+      </ul>
+
+      <p>Вопросы по субсидиям — отдел по сопровождению общественных проектов: <a href="tel:+78612558998">+7 (861) 255-89-98</a>.</p>
+
+      <div class="callout">
+        <p><strong>С 1 января 2026 года</strong> отчётность НКО сдаётся <b>только в электронной форме</b> через Портал Минюста <a href="https://nco.minjust.gov.ru" target="_blank" rel="noopener">nco.minjust.gov.ru</a> по новой форме <b>№ УН000Х</b> (приказ Минюста от 09.12.2025 № 336). Старые формы ОН0001 и др. утратили силу.</p>
+      </div>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref">п. 26 подпрограммы «Развитие гражданского общества»</span>
+        <span class="law-ref">постановление от 03.08.2012 № 6516</span>
+        <span class="law-ref">приказ Минюста от 09.12.2025 № 336</span>
+      </div>
+    </section>
+
+    <section id="nko-otchet">
+      <h2>Отчётность НКО в Минюст</h2>
+      <p>С 01.01.2026 отчётность некоммерческих организаций сдаётся исключительно в электронной форме через Портал Минюста России <a href="https://nco.minjust.gov.ru" target="_blank" rel="noopener">nco.minjust.gov.ru</a> по новой форме <b>№ УН000Х</b>, утверждённой приказом Минюста России от 09.12.2025 № 336. Прежние формы (ОН0001, ОН0002, ОН0003) утратили силу.</p>
+      <p>Телефон Управления Минюста России по Краснодарскому краю: <a href="tel:+78619914631">8 (861) 991-46-31</a> (доб. 312–326).</p>
+
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> добавить пошаговую инструкцию по работе с Портал Минюста и ссылку на форму. <b>Памятка по чернобыльским льготам</b> перенесена в раздел управления по социальным вопросам — поставить здесь перекрёстную ссылку.</div>
+      <p><a href="#">Памятка по чернобыльским льготам → раздел «Социальная поддержка»</a></p>
+    </section>
+
+    <!-- ==================== ТОС ==================== -->
+    <section id="tos">
+      <h2>ТОС: что это и как создать</h2>
+
+      <p><strong>Территориальное общественное самоуправление</strong> — самоорганизация граждан по месту жительства на части территории города для самостоятельного и под свою ответственность осуществления собственных инициатив по вопросам непосредственного обеспечения жизнедеятельности населения.</p>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref">ст. 1 Положения о ТОС — решение городской Думы от 26.01.2006 № 6 п. 2 (ред. от 21.05.2026 № 13 п. 7)</span>
+        <span class="law-ref">ст. 50 ФЗ от 20.03.2025 № 33-ФЗ</span>
+      </div>
+
+      <h3>Территории ТОС</h3>
+      <p>Многоквартирный дом, группа домов, жилой микрорайон, сельский населённый пункт. Каждая территория может входить только в одно ТОС <a class="law-ref" href="#docs">ч. 4 ст. 50 33-ФЗ</a>.</p>
+      <p>ТОС считается учреждённым с момента регистрации устава <a class="law-ref" href="#docs">ч. 6 ст. 50 33-ФЗ</a>.</p>
+
+      <h3>Как создать ТОС: пошагово</h3>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div class="step-body">
+            <p><strong>Предложить границы.</strong> По предложению населения — в Краснодаре это письменное обращение от трёх и более граждан с указанием ФИО, адреса и даты рождения каждого. Границы устанавливает городская Дума. <a class="law-ref" href="#docs">ст. 50 ч. 2 33-ФЗ</a> <a class="law-ref" href="#docs">ст. 3 Положения</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div class="step-body">
+            <p><strong>Сформировать инициативную группу и уведомить</strong> Думу Краснодара, окружную избирательную комиссию и администрацию округа. <a class="law-ref" href="#docs">ст. 4 Положения</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div class="step-body">
+            <p><strong>Провести учредительное собрание или конференцию.</strong> Кворум: собрание — не менее 1/3 жителей территории 18+; конференция — не менее 2/3 делегатов, представляющих не менее 1/3 жителей 18+. На собрании принимают устав и выбирают орган ТОС. <a class="law-ref" href="#docs">чч. 8–10 ст. 50 33-ФЗ</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <div class="step-body">
+            <p><strong>Подготовить документы для регистрации устава:</strong> 3 прошитых и пронумерованных экземпляра устава, протокол учредительного собрания, регистрационные листы участников с ФИО, датой рождения и адресом каждого. <a class="law-ref" href="#docs">ст. 6 п. 4 Положения</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <div class="step-body">
+            <p><strong>Подать документы</strong> в администрацию города.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">6</span>
+          <div class="step-body">
+            <p><strong>Дождаться регистрации устава</strong> — с этого момента ТОС учреждено. <a class="law-ref" href="#docs">ч. 6 ст. 50 33-ФЗ</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">7</span>
+          <div class="step-body">
+            <p><strong>Орган ТОС избирается на 3 года.</strong> Заседания — не реже 1 раза в 3 месяца при кворуме 2/3 членов; уведомление о заседании — за 3 дня. <a class="law-ref" href="#docs">ст. 11, 13 Положения</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">8</span>
+          <div class="step-body">
+            <p><strong>Отчитываться перед жителями:</strong> годовой отчёт, ревизия деятельности — не реже 1 раза в год. <a class="law-ref" href="#docs">ст. 14 Положения</a></p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Кто может участвовать</h3>
+      <p>Любой житель территории — быть инициатором, избирать и быть избранным. Ограничения: недееспособные граждане и лица, осуждённые к лишению свободы по вступившему в силу приговору суда. <a class="law-ref" href="#docs">ст. 7 п. 9 Положения</a></p>
+
+      <h3>Что даёт ТОС</h3>
+      <ul>
+        <li>участие в решении вопросов местного значения;</li>
+        <li>поддержка из бюджета, в том числе без статуса юридического лица <a class="law-ref" href="#docs">ч. 16 ст. 50 33-ФЗ</a>;</li>
+        <li>компенсационные выплаты председателям — 2 000 руб. в месяц (муниципальная программа «Развитие гражданского общества»);</li>
+        <li>договоры с администрацией города.</li>
+      </ul>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref">ст. 50 ФЗ от 20.03.2025 № 33-ФЗ</span>
+        <span class="law-ref">решение городской Думы от 26.01.2006 № 6 п. 2 (ред. от 21.05.2026 № 13 п. 7)</span>
+        <span class="law-ref">постановление администрации от 15.10.2014 № 7471</span>
+      </div>
+
+      <div class="callout">
+        <p>Не знаете, с чего начать? Позвоните в отдел по развитию форм участия населения: <a href="tel:+78612390003">+7 (861) 239-00-03</a>.</p>
+      </div>
+    </section>
+
+    <!-- ==================== КОНКУРС ТОС ==================== -->
+    <section id="tos-competition">
+      <h2>Конкурс «Лучший орган ТОС»</h2>
+
+      <p>Проводится по постановлению администрации муниципального образования город Краснодар от 20.06.2025 № 3687 (в ред. от 17.03.2026 № 1300).</p>
+
+      <h3>Два звания</h3>
+      <ul>
+        <li>«Лучший орган ТОС в многоквартирном жилом доме»;</li>
+        <li>«Лучший орган ТОС в квартале».</li>
+      </ul>
+
+      <h3>Этапы</h3>
+      <ol class="steps">
+        <li><span class="num">1</span><div class="step-body"><p><strong>Окружной конкурс</strong> — итоги подводятся в мае.</p></div></li>
+        <li><span class="num">2</span><div class="step-body"><p><strong>Городской конкурс</strong> — итоги в июне.</p></div></li>
+        <li><span class="num">3</span><div class="step-body"><p><strong>Подведение итогов городской комиссией</strong> — ежегодно в июле.</p></div></li>
+      </ol>
+
+      <h3>Призовые места</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Место</th><th>Сумма на вопросы местного значения</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1-е место</td><td><span class="sum">300 тыс. руб.</span></td></tr>
+            <tr><td>2-е место</td><td><span class="sum">200 тыс. руб.</span></td></tr>
+            <tr><td>3-е место</td><td><span class="sum">100 тыс. руб.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Заявление на использование средств подаётся в течение <strong>5 рабочих дней</strong>.</p>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref">постановление администрации от 20.06.2025 № 3687 (ред. от 17.03.2026 № 1300)</span>
+      </div>
+    </section>
+
+    <!-- ==================== ИНИЦИАТИВНЫЕ ПРОЕКТЫ ==================== -->
+    <section id="ip">
+      <h2>Инициативные проекты</h2>
+
+      <p>Инициативные проекты реализуются по ст. 49 Федерального закона от 20.03.2025 № 33-ФЗ и Порядку реализации инициативных проектов, утверждённому решением городской Думы Краснодара от 24.06.2021 № 15 п. 1 (в ред. от 19.11.2026 № 21 п. 6).</p>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref" href="#docs">ст. 49 33-ФЗ</span>
+        <span class="law-ref" href="#docs">решение Думы от 24.06.2021 № 15 п. 1 (ред. от 19.11.2026 № 21 п. 6)</span>
+      </div>
+
+      <div class="note"><span class="ico">✍️</span> <b>Редактору (важно):</b> на действующем сайте krd.ru указано «с 16 лет» и «30 рабочих дней» — это устаревшие формулировки. По 33-ФЗ и новой редакции Порядка: <b>18 лет</b> и <b>30 календарных дней</b>.</div>
+
+      <h3>Как предложить проект</h3>
+      <div id="ip-steps"></div>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div class="step-body">
+            <p><strong>Собрать инициативную группу</strong> — не менее 10 граждан, достигших 18 лет, проживающих в городе. Выдвинуть проект могут также орган ТОС и староста сельского населённого пункта. <a class="law-ref" href="#docs">ст. 2 Порядка</a> <a class="law-ref" href="#docs">ч. 3 ст. 49 33-ФЗ</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div class="step-body">
+            <p><strong>Провести организационное заседание группы</strong> и составить протокол.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div class="step-body">
+            <p><strong>Подготовить проект:</strong> название, территория, описание проблемы, суть мероприятий, сроки, предварительный расчёт расходов, источники финансирования (включая софинансирование и добровольные платежи жителей), сведения по <a class="law-ref" href="#docs">ч. 4 ст. 49 33-ФЗ</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <div class="step-body">
+            <p><strong>Провести сход или собрание граждан</strong> с решением о поддержке <a class="law-ref" href="#docs">ч. 5 ст. 49 33-ФЗ</a> — обязательный этап, протокол прикладывается к заявке <a class="law-ref" href="#docs">ч. 7 ст. 49 33-ФЗ</a>. Объявления о собрании — за 14 дней. Кворум собрания по проекту — не менее половины жителей 18+ <a class="law-ref" href="#docs">ст. 5 Порядка</a>. Для территорий свыше 1000 человек проводится конференция.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <div class="step-body">
+            <p><strong>Подать заявку в департамент.</strong> Перечень документов — <a class="law-ref" href="#docs">ст. 6–7 Порядка</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">6</span>
+          <div class="step-body">
+            <p><strong>Администрация рассматривает заявку</strong> в течение <strong>30 дней</strong> (календарных, не рабочих) и готовит заключение о возможности реализации. <a class="law-ref" href="#docs">ст. 8 Порядка</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">7</span>
+          <div class="step-body">
+            <p><strong>Публикация на сайте</strong> в течение 3 рабочих дней, приём замечаний — не менее 5 рабочих дней. <a class="law-ref" href="#docs">ч. 8 ст. 49 33-ФЗ</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="num">8</span>
+          <div class="step-body">
+            <p><strong>Конкурсный отбор:</strong> комиссия, половина членов — по предложениям Думы; критерии в баллах, включая долю поддержавших жителей (свыше 50% — максимум 5 баллов). При равенстве баллов побеждает проект с бóльшими внебюджетными средствами, затем — с более ранней датой внесения.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">9</span>
+          <div class="step-body">
+            <p><strong>Реализация</strong> в течение календарного года и отчёт; оформление средств — через договор пожертвования.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout warn">
+        <p><strong>Оговорка.</strong> Для проектов с краевым финансированием действует постановление губернатора Краснодарского края от 06.02.2020 № 70, статьи 4–11 городского Порядка не применяются <a class="law-ref" href="#docs">ст. 1 Порядка</a>.</p>
+      </div>
+
+      <div class="law-base">
+        <span class="t">Правовая основа</span>
+        <span class="law-ref" href="#docs">ст. 49 ФЗ от 20.03.2025 № 33-ФЗ</span>
+        <span class="law-ref" href="#docs">решение Думы от 24.06.2021 № 15 п. 1 (ред. от 19.11.2026 № 21 п. 6)</span>
+        <span class="law-ref" href="#docs">постановление губернатора КК от 06.02.2020 № 70</span>
+      </div>
+
+      <h3>Готовые формы документов</h3>
+      <p>Все бланки — в приложениях 1–10 к Порядку реализации инициативных проектов.</p>
+    </section>
+
+    <section id="ip-2026">
+      <h2>Проекты 2026 года</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Детская площадка</h3>
+          <div class="meta">ул. Котовского, 121А</div>
+        </div>
+        <div class="card">
+          <h3>Видеонаблюдение</h3>
+          <div class="meta">сквер Изумрудный</div>
+        </div>
+        <div class="card">
+          <h3>Инклюзивная спортплощадка</h3>
+          <div class="meta">пос. Российский</div>
+        </div>
+      </div>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> добавить статус каждого проекта (реализован / в работе), фото и ссылку на карточку проекта.</div>
+    </section>
+
+    <!-- ==================== ПОЛИТИЧЕСКИЕ ПАРТИИ ==================== -->
+    <section id="parties">
+      <h2>Политические партии</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Партия</th><th>Рег. №</th><th>Адрес</th><th>Сайт</th><th>Телефон</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Единая Россия</td><td>001</td>
+              <td>ул. Красная, 122, каб. 220</td>
+              <td><a href="https://er.ru" target="_blank" rel="noopener">er.ru</a></td>
+              <td>заполнитель</td>
+            </tr>
+            <tr>
+              <td>КПРФ</td><td>002</td>
+              <td>ул. Советская, 34, оф. 1</td>
+              <td><a href="https://kprf.ru" target="_blank" rel="noopener">kprf.ru</a></td>
+              <td>заполнитель</td>
+            </tr>
+            <tr>
+              <td>ЛДПР</td><td>003</td>
+              <td>ул. Севастопольская, 66, оф. 8</td>
+              <td><a href="https://ldpr.ru" target="_blank" rel="noopener">ldpr.ru</a></td>
+              <td>заполнитель</td>
+            </tr>
+            <tr>
+              <td>Справедливая Россия</td><td>004</td>
+              <td>ул. Дзержинского, 100, оф. 305</td>
+              <td><a href="https://srpr.ru" target="_blank" rel="noopener">srpr.ru</a></td>
+              <td>заполнитель</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> телефоны — заполнители, <b>запросить у отделений</b>; привести к единому формату адресов.</div>
+    </section>
+
+    <!-- ==================== ОБЩЕСТВЕННЫЕ СОВЕТЫ ==================== -->
+    <section id="councils">
+      <h2>Общественные советы</h2>
+      <p>Департамент обеспечивает взаимодействие администрации города с общественными советами при структурных подразделениях и курирует их формирование.</p>
+      <p>Контакт — отдел по сопровождению общественных проектов: <a href="tel:+78612558998">+7 (861) 255-89-98</a>, <a href="mailto:oprojects@krd.ru">oprojects@krd.ru</a>.</p>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> добавить перечень действующих общественных советов и ссылки на их составы.</div>
+    </section>
+
+    <!-- ==================== МЕЖНАЦИОНАЛЬНЫЕ ОТНОШЕНИЯ ==================== -->
+    <section id="national">
+      <h2>Национально-культурные объединения</h2>
+      <p>Департамент ведёт работу с национально-культурными объединениями и религиозными организациями города, поддерживает межнациональное согласие.</p>
+      <p>Контакт — отдел по межнациональным отношениям и делам религий: ул. Будённого, 141, каб. 1–5; <a href="tel:+78612554994">+7 (861) 255-49-94</a>, <a href="tel:+78612189404">+7 (861) 218-94-04</a>, <a href="tel:+78612189412">+7 (861) 218-94-12</a>.</p>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> добавить реестр национально-культурных объединений.</div>
+    </section>
+
+    <section id="students">
+      <h2>Иностранные обучающиеся</h2>
+      <p>Направление работы департамента в части адаптации и интеграции иностранных обучающихся в городском сообществе.</p>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> блок пустой — наполнить содержанием и контактами ответственного специалиста.</div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+
+        <details>
+          <summary>Как создать ТОС?</summary>
+          <div class="answer">
+            <ol>
+              <li>Подать обращение от трёх и более граждан о предложении границ — границы устанавливает городская Дума.</li>
+              <li>Сформировать инициативную группу и уведомить Думу Краснодара, окружную избирательную комиссию и администрацию округа.</li>
+              <li>Провести учредительное собрание (кворум — 1/3 жителей 18+) или конференцию (2/3 делегатов от не менее 1/3 жителей 18+), принять устав и выбрать орган ТОС.</li>
+              <li>Подготовить 3 прошитых и пронумерованных экземпляра устава, протокол учредительного собрания, регистрационные листы.</li>
+              <li>Подать документы в администрацию города.</li>
+              <li>Дождаться регистрации устава — с этого момента ТОС учреждено.</li>
+              <li>Орган ТОС избирается на 3 года, заседания — не реже 1 раза в 3 месяца при кворуме 2/3.</li>
+              <li>Отчитываться перед жителями ежегодно.</li>
+            </ol>
+            <p><a href="#tos">Подробно — в разделе «ТОС: что это и как создать»</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как предложить инициативный проект?</summary>
+          <div class="answer">
+            <p>Соберите инициативную группу не менее 10 граждан 18+, подготовьте описание проекта и расчёт расходов, проведите собрание жителей с решением о поддержке (кворум — не менее половины жителей 18+), подайте заявку в департамент. Администрация рассматривает её 30 календарных дней, затем — публикация и конкурсный отбор.</p>
+            <p>Вопросы — <a href="tel:+78612390003">+7 (861) 239-00-03</a>.</p>
+            <p><a href="#ip">Подробно — в разделе «Инициативные проекты»</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Какие документы нужны для регистрации устава ТОС?</summary>
+          <div class="answer">
+            <ul>
+              <li>3 прошитых и пронумерованных экземпляра устава;</li>
+              <li>протокол учредительного собрания (конференции);</li>
+              <li>регистрационные листы участников с ФИО, датой рождения и адресом каждого.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Может ли ТОС без юридического лица получать деньги из бюджета?</summary>
+          <div class="answer">
+            <p>Да. Поддержка из бюджета возможна в том числе без статуса юридического лица — <a class="law-ref" href="#docs">ч. 16 ст. 50 33-ФЗ</a>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как НКО получить субсидию города?</summary>
+          <div class="answer">
+            <p>Через конкурсный отбор по муниципальной программе «Развитие гражданского общества». Суммы — от 195 до 600 тыс. руб. в зависимости от направления и призового места. Далее — соглашение о субсидии, мероприятия, отчёт об исполнении сметы.</p>
+            <p>Вопросы — <a href="tel:+78612558998">+7 (861) 255-89-98</a>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как согласовать публичное мероприятие?</summary>
+          <div class="answer">
+            <p>Уведомление подаётся не позднее чем за 10 дней до проведения мероприятия; для пикетирования — за 3 дня.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как стать «Лучшим органом ТОС»?</summary>
+          <div class="answer">
+            <p>Заявка подаётся через администрацию округа. Окружной этап — итоги в мае, городской — в июне, подведение итогов городской комиссией — ежегодно в июле. Призовые места: 300, 200 и 100 тыс. руб.</p>
+            <p><a href="#tos-competition">Подробно — в разделе «Конкурс "Лучший орган ТОС"»</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как НКО сдать отчётность в Минюст?</summary>
+          <div class="answer">
+            <p>С 01.01.2026 — только в электронной форме через Портал Минюста <a href="https://nco.minjust.gov.ru" target="_blank" rel="noopener">nco.minjust.gov.ru</a> по новой форме <b>№ УН000Х</b> (приказ Минюста от 09.12.2025 № 336). Старые формы утратили силу.</p>
+            <p>Телефон Управления Минюста по Краснодарскому краю: <a href="tel:+78619914631">8 (861) 991-46-31</a> (доб. 312–326).</p>
+          </div>
+        </details>
+
+      </div>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> памятка по отчётности НКО — в разделе <a href="#nko-otchet">«Отчётность НКО в Минюст»</a>; памятка по чернобыльским льготам перенесена в раздел управления по социальным вопросам (ссылка выше).</div>
+    </section>
+
+    <!-- ==================== НОВОСТИ ==================== -->
+    <section id="news">
+      <h2>Новости</h2>
+      <div class="news">
+        <article class="news-card">
+          <span class="date">24 ноября 2026, 16:25</span>
+          <h3 class="title">Объявлен приём заявок на конкурс субсидий для НКО</h3>
+          <a class="btn" href="#">Читать</a>
+        </article>
+        <article class="news-card">
+          <span class="date">12 ноября 2026, 11:40</span>
+          <h3 class="title">В городе создано три новых ТОС</h3>
+          <a class="btn" href="#">Читать</a>
+        </article>
+        <article class="news-card">
+          <span class="date">06 ноября 2026, 15:10</span>
+          <h3 class="title">Форум общественных объединений «Гражданская солидарность»</h3>
+          <a class="btn" href="#">Читать</a>
+        </article>
+      </div>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> заголовки — до 60 знаков; подключить вывод из новостной ленты CMS.</div>
+    </section>
+
+    <!-- ==================== НОРМАТИВНЫЕ ДОКУМЕНТЫ ==================== -->
+    <section id="docs">
+      <h2>Нормативные документы</h2>
+      <ul>
+        <li>Федеральный закон от 20.03.2025 № 33-ФЗ «Об общих принципах организации местного самоуправления в единой системе публичной власти» — <a class="law-ref" href="#">ст. 49</a> инициативные проекты, <a class="law-ref" href="#">ст. 50</a> ТОС. <em>Старый 131-ФЗ действует до 01.01.2027 — ссылаться на 33-ФЗ.</em></li>
+        <li>Решение городской Думы Краснодара от 26.01.2006 № 6 п. 2 «О территориальном общественном самоуправлении…» (ред. от 21.05.2026 № 13 п. 7).</li>
+        <li>Решение городской Думы Краснодара от 24.06.2021 № 15 п. 1 «Об утверждении Порядка реализации инициативных проектов…» (ред. от 19.11.2026 № 21 п. 6).</li>
+        <li>Закон Краснодарского края от 12.12.2025 № 5458-КЗ (ст. 24).</li>
+        <li>Постановление губернатора Краснодарского края от 06.02.2020 № 70.</li>
+        <li>Постановление администрации города Краснодара от 15.10.2014 № 7471 (ред. от 22.10.2026).</li>
+        <li>Постановление администрации города Краснодара от 20.06.2025 № 3687 (ред. от 17.03.2026).</li>
+        <li>Постановление администрации города Краснодара от 21.12.2020 № 5562 «Положение о департаменте» (ред. от 15.06.2026 № 3691).</li>
+      </ul>
+      <div class="note"><span class="ico">✍️</span> <b>Редактору:</b> прикрепить PDF-файлы документов и ссылки на официальный портал опубликования правовых актов.</div>
+    </section>
+
+    <!-- ==================== СПИСОК ЗАПОЛНИТЕЛЕЙ ==================== -->
+    <section id="placeholders">
+      <h2>Места, где стоят заполнители</h2>
+      <div class="note">
+        <p><b>Заполнители для замены реальными данными:</b></p>
+        <ol>
+          <li>E-mail приёмной — <b>priem@krd.ru</b> (заполнитель).</li>
+          <li>E-mail отдела № 1 — <b>oprojects@krd.ru</b> (заполнитель).</li>
+          <li>E-mail отделов № 2, 3, 4 — не указаны, кнопки «Написать» ведут на общий priem@krd.ru (заполнитель).</li>
+          <li>E-mail подведомственных МКУ — не указаны, кнопки ведут на общий priem@krd.ru.</li>
+          <li>Телефоны политических партий (4 строки) — заполнители, запросить у отделений.</li>
+          <li>Точные адреса отделений партий — требуют сверки.</li>
+          <li>Ссылки на PDF нормативных документов в разделе «Нормативные документы» и в плашках «Правовая основа».</li>
+          <li>Ссылка на Положение о департаменте (постановление от 21.12.2020 № 5562).</li>
+          <li>Содержание разделов «Общественные советы», «Национально-культурные объединения», «Иностранные обучающиеся».</li>
+          <li>Статусы и карточки проектов 2026 года.</li>
+          <li>Новостные карточки — подключение к CMS.</li>
+          <li>ФИО и телефоны — сверены со страницей «Структура департамента» krd.ru, требуют подтверждения актуальности.</li>
+        </ol>
+        <p>Все плашки-примечания (жёлтая сверху и в теле страницы) при переносе в CMS удаляются.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== ФУТЕР ==================== -->
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <h4>Документы</h4>
+      <ul>
+        <li><a href="#docs">Нормативные документы</a></li>
+        <li><a href="#">Положение о департаменте</a></li>
+        <li><a href="#">Порядок реализации инициативных проектов</a></li>
+        <li><a href="#">Положение о ТОС</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Контактная информация</h4>
+      <ul>
+        <li>350000, г. Краснодар,<br>ул. Красная, 122, каб. 501</li>
+        <li><a href="tel:+78612558886">+7 (861) 255-88-86</a></li>
+        <li><a href="tel:+78612556658">+7 (861) 255-66-58</a></li>
+        <li><a href="mailto:priem@krd.ru">priem@krd.ru</a></li>
+        <li>пн–пт 9:00–18:00, пт до 16:45</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Официальные сайты: муниципальные</h4>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">krd.ru</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Городская Дума Краснодара</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Общественная палата</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Региональные и федеральные</h4>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">krasnodar.ru</a></li>
+        <li><a href="#" target="_blank" rel="noopener">adm.krasnodar.ru</a></li>
+        <li><a href="#" target="_blank" rel="noopener">gov.ru</a></li>
+        <li><a href="#" target="_blank" rel="noopener">nco.minjust.gov.ru</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="inner">
+      <span>2026 © Официальный Интернет-портал администрации муниципального образования город Краснодар и городской Думы Краснодара</span>
+      <span class="badge-12">12+</span>
+      <span class="cc">
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>
+      </span>
+      <button class="linklike" type="button" data-open="modal-error">Сообщить об ошибке</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== МОДАЛЬНОЕ ОКНО «ЗАПИСАТЬСЯ НА ПРИЁМ» ==================== -->
+<div class="modal" id="modal-appointment" role="dialog" aria-modal="true" aria-labelledby="modal-app-title">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+    <h3 id="modal-app-title">Запись на приём</h3>
+    <div class="modal-row"><span class="k">Телефон</span><span><a href="tel:+78612558886">+7 (861) 255-88-86</a><br><a href="tel:+78612556658">+7 (861) 255-66-58</a></span></div>
+    <div class="modal-row"><span class="k">График</span><span>пн–пт с 9:00 до 18:00,<br>пятница — до 16:45</span></div>
+    <div class="modal-row"><span class="k">Адрес</span><span>350000, г. Краснодар,<br>ул. Красная, 122, каб. 501</span></div>
+    <div class="modal-row"><span class="k">E-mail</span><span><a href="mailto:priem@krd.ru">priem@krd.ru</a></span></div>
+    <p class="modal-note">Позвоните в приёмную — вас запишут к нужному специалисту департамента.</p>
+  </div>
+</div>
+
+<!-- ==================== МОДАЛЬНОЕ ОКНО «СООБЩИТЬ ОБ ОШИБКЕ» ==================== -->
+<div class="modal" id="modal-error" role="dialog" aria-modal="true" aria-labelledby="modal-error-title">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+    <h3 id="modal-error-title">Сообщить об ошибке</h3>
+    <form class="modal-form" onsubmit="event.preventDefault(); alert('Демонстрационный макет — отправка не настроена.');">
+      <label for="err-email">Эл. почта</label>
+      <input type="email" id="err-email" placeholder="example@mail.ru" required>
+
+      <label for="err-url">Адрес страницы с ошибкой</label>
+      <input type="text" id="err-url" value="krd.ru/departments/dvp/" readonly>
+
+      <label for="err-type">Характер ошибки</label>
+      <select id="err-type" required>
+        <option value="">— выберите —</option>
+        <option>Неверная информация</option>
+        <option>Орфографическая ошибка</option>
+        <option>Функциональная ошибка</option>
+        <option>Просто совет</option>
+      </select>
+
+      <label for="err-text">Описание</label>
+      <textarea id="err-text" placeholder="Опишите ошибку или предложение"></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Отмена</button>
+        <button type="submit" class="btn">Отправить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== COOKIE-ПЛАШКА ==================== -->
+<div class="cookie" id="cookieBar">
+  <div class="inner">
+    <p>Владелец сайта использует файлы cookie, чтобы обеспечить работу сайта и улучшить его. Продолжая пользоваться сайтом, вы соглашаетесь с использованием файлов cookie. Для аналитики используется сервис «Яндекс.Метрика».</p>
+    <button class="btn" type="button" id="cookieAccept">Понятно</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Главное меню: dropdown на hover и клик ---------- */
+  var navItems = document.querySelectorAll('.main-nav > .nav-inner > ul > li');
+  Array.prototype.forEach.call(navItems, function (li) {
+    var link = li.querySelector(':scope > a');
+    var dd = li.querySelector('.dropdown');
+    if (!dd) return;
+
+    li.addEventListener('mouseenter', function () { li.classList.add('open'); });
+    li.addEventListener('mouseleave', function () { li.classList.remove('open'); });
+
+    link.addEventListener('click', function (e) {
+      if (window.innerWidth > 800) { e.preventDefault(); }
+      li.classList.toggle('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.main-nav')) {
+      Array.prototype.forEach.call(navItems, function (li) { li.classList.remove('open'); });
+    }
+  });
+
+  /* ---------- 2. Мобильное меню портала ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ Закрыть меню' : '☰ Меню портала';
+  });
+
+  /* ---------- 3. Мобильное меню раздела ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var sidebar = document.getElementById('sidebar');
+  menuToggle.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕ Закрыть меню раздела' : '☰ Меню раздела';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.side-card a'), function (a) {
+    a.addEventListener('click', function () {
+      if (window.innerWidth <= 980 && sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰ Меню раздела';
+      }
+    });
+  });
+
+  /* ---------- 4. Модальные окна ---------- */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(m) {
+    m.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
+    btn.addEventListener('click', function () { openModal(btn.getAttribute('data-open')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.closest('.modal');
+      if (m) closeModal(m);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.modal'), function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      Array.prototype.forEach.call(document.querySelectorAll('.modal.open'), closeModal);
+    }
+  });
+
+  /* ---------- 5. FAQ: автозакрытие открытых details ---------- */
+  var faqDetails = document.querySelectorAll('#faq details');
+  Array.prototype.forEach.call(faqDetails, function (item) {
+    item.addEventListener('toggle', function () {
+      if (item.open) {
+        Array.prototype.forEach.call(faqDetails, function (other) {
+          if (other !== item) other.open = false;
+        });
+      }
+    });
+  });
+
+  /* ---------- 6. Активный пункт сайдбара при прокрутке ---------- */
+  var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.side-card a[href^="#"]'));
+  var targets = sideLinks.map(function (link) {
+    var el = document.getElementById(link.getAttribute('href').slice(1));
+    return el ? { link: link, el: el } : null;
+  }).filter(Boolean);
+
+  function updateActive() {
+    if (!targets.length) return;
+    var pos = window.scrollY + 120;
+    var current = null;
+    targets.forEach(function (t) {
+      if (t.el.offsetTop <= pos) {
+        if (!current || t.el.offsetTop > current.el.offsetTop) current = t;
+      }
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = targets.reduce(function (a, b) { return b.el.offsetTop > a.el.offsetTop ? b : a; }, targets[0]);
+    }
+    sideLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (current) {
+      var id = '#' + current.el.id;
+      sideLinks.forEach(function (l) { if (l.getAttribute('href') === id) l.classList.add('active'); });
+    }
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+  window.addEventListener('load', updateActive);
+
+  /* ---------- 7. Cookie-плашка ---------- */
+  var cookieBar = document.getElementById('cookieBar');
+  var cookieAccept = document.getElementById('cookieAccept');
+  cookieAccept.addEventListener('click', function () {
+    cookieBar.classList.add('hidden');
+    try { localStorage.setItem('krd_cookie_ok', '1'); } catch (e) {}
+  });
+  try {
+    if (localStorage.getItem('krd_cookie_ok') === '1') cookieBar.classList.add('hidden');
+  } catch (e) {}
+
+  /* ---------- 8. Версия для слабовидящих (демо) ---------- */
+  var viToggle = document.getElementById('viToggle');
+  viToggle.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.body.classList.toggle('big-text');
+    document.body.style.fontSize = document.body.classList.contains('big-text') ? '18px' : '';
+  });
+})();
+</script>
+</body>
+</html>
