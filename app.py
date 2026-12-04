@@ -126,4 +126,4 @@ def auth_github():
 @admin_required
 def admin_panel():
     pulls = repo.get_pulls(state="open", base=GITHUB_BASE_BRANCH)
-    return render_template("admin.html", pulls=pulls)
+    return "<br>".join([f'<a href="{p.html_url}">{p.title}</a>' for p in pulls]) or "Нет открытых PR"
