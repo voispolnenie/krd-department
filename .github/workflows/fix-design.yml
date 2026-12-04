@@ -1,0 +1,44 @@
+name: Исправление дизайна под krd.ru
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update-html:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Замена путей на абсолютные (krd.ru)
+        run: |
+          python - <<EOF
+          import re
+          
+          # Читаем твой файл
+          with open('content/index.html', 'r', encoding='utf-8') as f:
+              html = f.read()
+
+          # 1. Меняем пути к CSS, JS и картинкам (src, href)
+          html = re.sub(r'(href|src)="/(?!/)', r'\1="https://krd.ru/', html)
+          
+          # 2. Меняем пути в SVG-иконках (спрайты)
+          html = re.sub(r'<use xlink:href="/(?!/)', '<use xlink:href="https://krd.ru/', html)
+          
+          # 3. Меняем пути в инлайн-стилях (background-image)
+          html = re.sub(r'url\(/(?!/)', 'url(https://krd.ru/', html)
+
+          # Сохраняем обратно
+          with open('content/index.html', 'w', encoding='utf-8') as f:
+              f.write(html)
+          EOF
+
+      - name: Сохранить изменения в GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add content/index.html
+          git commit -m "Автоматическое исправление путей для дизайна krd.ru" || echo "Нет изменений"
+          git push
