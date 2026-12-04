@@ -1,0 +1,119 @@
+name: Установка простой админки
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Удалить старый сложный код
+        run: |
+          rm -f app.py
+          rm -f templates/editor.html
+          rm -f templates/admin.html
+          rm -f templates/login.html
+          rm -rf .github/workflows/auto-merge.yml
+          rm -rf .github/workflows/fix-buttons.yml
+
+      - name: Создать новые файлы
+        run: |
+          mkdir -p templates
+          
+          cat << 'EOF' > app.py
+          import os
+          from flask import Flask, render_template, request, session, redirect, url_for
+          from github import Github
+
+          app = Flask(__name__)
+          app.secret_key = os.environ.get("SECRET_KEY", "dev-secret")
+
+          GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+          GITHUB_REPO = os.environ.get("GITHUB_REPO")
+          CONTENT_PATH = "content/index.html"
+          BRANCH = "main"
+          ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+
+          gh = Github(GITHUB_TOKEN)
+          repo = gh.get_repo(GITHUB_REPO)
+
+          @app.route("/")
+          def index():
+              content = repo.get_contents(CONTENT_PATH, ref=BRANCH)
+              html = content.decoded_content.decode("utf-8")
+              return html, 200, {"Content-Type": "text/html; charset=utf-8"}
+
+          @app.route("/admin", methods=["GET", "POST"])
+          def admin():
+              if not session.get("logged_in"):
+                  if request.method == "POST" and request.form.get("password") == ADMIN_PASSWORD:
+                      session["logged_in"] = True
+                      return redirect(url_for("admin"))
+                  return render_template("login.html")
+
+              if request.method == "POST":
+                  new_html = request.form.get("html")
+                  commit_msg = request.form.get("commit_msg", "Обновление через админку")
+                  try:
+                      file = repo.get_contents(CONTENT_PATH, ref=BRANCH)
+                      repo.update_file(CONTENT_PATH, commit_msg, new_html, file.sha, branch=BRANCH)
+                      return "<h2>Успешно сохранено! Сайт обновится через 1-2 минуты.</h2><a href='/admin'>Вернуться в редактор</a> | <a href='/'>На сайт</a>"
+                  except Exception as e:
+                      return f"Ошибка при сохранении: {e}", 500
+
+              content = repo.get_contents(CONTENT_PATH, ref=BRANCH)
+              html = content.decoded_content.decode("utf-8")
+              return render_template("admin.html", html=html)
+
+          @app.route("/logout")
+          def logout():
+              session.clear()
+              return redirect(url_for("index"))
+          EOF
+
+          cat << 'EOF' > templates/login.html
+          <!DOCTYPE html>
+          <html lang="ru">
+          <head><meta charset="UTF-8"><title>Вход</title></head>
+          <body style="font-family:sans-serif; padding:50px; text-align:center;">
+              <h2>Вход для администратора</h2>
+              <form method="post">
+                  <input type="password" name="password" placeholder="Пароль" style="padding:10px; font-size:16px;">
+                  <button type="submit" style="padding:10px 20px; font-size:16px; cursor:pointer;">Войти</button>
+              </form>
+          </body>
+          </html>
+          EOF
+
+          cat << 'EOF' > templates/admin.html
+          <!DOCTYPE html>
+          <html lang="ru">
+          <head><meta charset="UTF-8"><title>Редактор</title></head>
+          <body style="margin:0; padding:20px; font-family:sans-serif;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                  <h2 style="margin:0;">Редактор кода страницы</h2>
+                  <a href="/" target="_blank">Посмотреть сайт →</a>
+              </div>
+              <form method="post" style="display:flex; flex-direction:column; height:85vh;">
+                  <input type="text" name="commit_msg" value="Обновление текста и кнопок" style="padding:8px; margin-bottom:10px; border:1px solid #ccc;" required>
+                  <textarea name="html" style="flex-grow:1; width:100%; font-family:monospace; font-size:14px; padding:10px; border:1px solid #ccc; resize:none;" required>{{ html }}</textarea>
+                  <div style="margin-top:15px;">
+                      <button type="submit" style="background:#1a5d9e; color:white; padding:12px 24px; border:none; font-size:16px; cursor:pointer; border-radius:4px;">Сохранить и опубликовать</button>
+                  </div>
+              </form>
+          </body>
+          </html>
+          EOF
+
+      - name: Сохранить изменения
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git commit -m "Автоматическая установка простой админки" || echo "Нет изменений"
+          git push
