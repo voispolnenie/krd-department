@@ -1,0 +1,48 @@
+name: Синхронизация дизайна с krd.ru
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Скачать код репозитория
+        uses: actions/checkout@v4
+
+      - name: Скачать оригинальную страницу и починить ссылки
+        run: |
+          python - <<EOF
+          import urllib.request
+          import re
+
+          # Официальный адрес страницы департамента
+          url = 'https://krd.ru/administratsiya/administratsii-krasnodara/departament-po-svyazyam-s-obschestvennostyu-vzaimodeystviyu/'
+          
+          # Скачиваем HTML с сервера krd.ru (притворяемся браузером)
+          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+          html = urllib.request.urlopen(req).read().decode('utf-8')
+
+          # 1. Меняем пути к CSS, JS и картинкам (чтобы грузились с krd.ru)
+          html = re.sub(r'(href|src)="/(?!/)', r'\1="https://krd.ru/', html)
+          
+          # 2. Меняем пути в SVG-иконках (спрайты)
+          html = re.sub(r'<use xlink:href="/(?!/)', '<use xlink:href="https://krd.ru/', html)
+          
+          # 3. Меняем пути в инлайн-стилях (фоны)
+          html = re.sub(r'url\(/(?!/)', 'url(https://krd.ru/', html)
+
+          # Сохраняем результат в файл, который отдаёт твой Flask
+          with open('content/index.html', 'w', encoding='utf-8') as f:
+              f.write(html)
+          EOF
+
+      - name: Сохранить в GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add content/index.html
+          git commit -m "Автоматическая синхронизация с дизайном krd.ru" || echo "Нет изменений"
+          git push
